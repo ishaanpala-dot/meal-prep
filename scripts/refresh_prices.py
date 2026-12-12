@@ -106,6 +106,15 @@ def main():
                 }
                 store_success += 1
                 time.sleep(0.25)
+            except requests.exceptions.HTTPError as exc:
+                status_code = getattr(getattr(exc, "response", None), "status_code", None)
+                errors.append(f"{label} {item_id}: {type(exc).__name__}: {exc}")
+                # A 403 is an access block, not a bad product query. Stop
+                # retrying the same blocked endpoint for every remaining item.
+                if status_code == 403:
+                    errors.append(f"{label}: HTTP 403 access block detected; stopped this retailer's batch early.")
+                    print(f"{label}: HTTP 403 access block. Stopping this retailer's batch; saved prices will be kept.")
+                    break
             except Exception as exc:
                 errors.append(f"{label} {item_id}: {type(exc).__name__}: {exc}")
         print(f"{label}: {store_success}/{len(cfg)} item lookups succeeded")

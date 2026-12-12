@@ -37,4 +37,4 @@ data = {
     "warning": warning,
     "last_successful_refresh": prices.get("last_successful_refresh") or previous.get("last_successful_refresh")
 }
-status_file.write_text(json.dumps(data, indent=2) + "\\n", encoding="utf-8")
+status_file.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

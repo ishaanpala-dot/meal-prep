@@ -175,6 +175,7 @@ const f=n=>"$"+n.toFixed(2);
 const ACTIONS_URL="https://github.com/ishaanpala-dot/meal-prep/actions/workflows/refresh-prices.yml";
 function fmtSydney(value){
  if(!value)return "Not recorded yet";
+ if(/^\d{4}-\d{2}-\d{2}$/.test(value)){const [y,m,dd]=value.split("-").map(Number);return new Intl.DateTimeFormat("en-AU",{day:"numeric",month:"short",year:"numeric"}).format(new Date(y,m-1,dd))}
  const d=new Date(value);
  if(Number.isNaN(d.getTime()))return String(value);
  return new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).format(d)+" Sydney time";
@@ -192,12 +193,15 @@ async function loadPriceData(){
  if(statusRes&&statusRes.ok){try{status=await statusRes.json()}catch(e){}}
  return {prices,status};
 }
+function toTime(v){if(!v)return 0;if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const [y,m,d]=v.split("-").map(Number);return new Date(y,m-1,d).getTime()}const t=new Date(v).getTime();return Number.isNaN(t)?0:t}
 function showRefreshStatus(status){
  const success=$("#price-last-success"),attempt=$("#price-last-check"),warning=$("#price-warning");
- const last=status&&status.last_successful_refresh;
+ const fromStatus=status&&status.last_successful_refresh, fromPrices=P&&(P.last_successful_refresh||P.updated);
+ const last=toTime(fromPrices)>toTime(fromStatus)?fromPrices:fromStatus;
+ const pricesNewer=toTime(fromPrices)>=toTime(status&&status.checked_at)-864e5;
  success.textContent="Last successful price update: "+(last?fmtSydney(last):"No successful refresh recorded yet");
  attempt.textContent="Latest scrape attempt: "+(status&&status.checked_at?fmtSydney(status.checked_at):"Not recorded yet");
- if(status&&!status.last_run_success&&status.warning){
+ if(status&&!status.last_run_success&&status.warning&&!pricesNewer){
   warning.textContent=status.warning;
   warning.classList.add("show");
  }else{
@@ -226,7 +230,7 @@ const fp=v=>v==null?"n/a":f(v);
 function render(){
  const b=$("#banner");
  b.className="banner"+(P.status==="live"?" live":"");
- b.innerHTML=(P.status==="live"?"<b>Live prices</b>":P.status==="partial"?"<b>Partially refreshed prices</b>":"<b>Saved prices</b>")+" · "+(P.note||"");
+ b.innerHTML=(P.status==="live"?"<b>Live prices</b>":P.status==="partial"?"<b>Partially refreshed prices</b>":"<b>Saved prices</b>")+(P.updated?" ("+fmtSydney(P.updated)+")":"")+" · "+(P.note||"");
  let tot=0;
  $("#list").innerHTML=ITEMS.map(it=>{
   const p=P.items[it.id];let s=picks[it.id]||cheapest(it.id);if(p[s]==null)s=s==="w"?"c":"w";tot+=p[s]||0;

@@ -87,10 +87,11 @@ def main():
     cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))["items"]
     updated = json.loads(json.dumps(old))
     errors, successful_stores = [], 0
-    session_ok = True
+    store_updates = {}
 
     for store, label in (("c","Coles"),("w","Woolworths")):
         store_success = 0
+        candidate_updates = {}
         for item_id, item_cfg in cfg.items():
             try:
                 response = retailer_search(store, item_cfg["query"])
@@ -99,29 +100,43 @@ def main():
                 if not best:
                     errors.append(f"{label}: no confident product match for {item_id}")
                     continue
-                updated["items"].setdefault(item_id, {})
-                updated["items"][item_id][store] = round(best["price"], 2)
-                updated["items"][item_id]["desc"] = (
-                    updated["items"][item_id].get("desc","") + f" | {label}: {best['name']}"
-                )[:500]
+                candidate_updates[item_id] = {
+                    "price": round(best["price"], 2),
+                    "name": best["name"]
+                }
                 store_success += 1
                 time.sleep(0.25)
             except Exception as exc:
                 errors.append(f"{label} {item_id}: {type(exc).__name__}: {exc}")
         print(f"{label}: {store_success}/{len(cfg)} item lookups succeeded")
+        # Only accept a retailer's batch if enough products matched confidently.
+        # A failed retailer never prevents the other retailer from refreshing.
         if store_success >= max(4, int(len(cfg)*0.5)):
             successful_stores += 1
+            store_updates[store] = candidate_updates
+        else:
+            errors.append(f"{label}: retailer refresh did not meet the minimum match threshold; previous {label} prices retained.")
 
-    # Require meaningful data from both retailers before changing the canonical
-    # file; otherwise the whole run is a failure and old prices remain intact.
-    if successful_stores < 2:
-        raise RuntimeError("Insufficient successful retailer data. Previous prices left untouched. " +
+    # At least one retailer must have a meaningful successful batch.
+    if successful_stores < 1:
+        raise RuntimeError("Neither retailer returned enough reliable product matches. Previous prices left untouched. " +
                            " | ".join(errors[:12]))
+
+    for store, updates in store_updates.items():
+        for item_id, item_data in updates.items():
+            updated["items"].setdefault(item_id, {})
+            updated["items"][item_id][store] = item_data["price"]
+            previous_desc = updated["items"][item_id].get("desc", "")
+            updated["items"][item_id]["desc"] = (previous_desc + f" | {store}: {item_data['name']}")[:500]
 
     updated["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     updated["last_successful_refresh"] = updated["updated"]
-    updated["status"] = "live"
-    updated["note"] = "Prices refreshed from retailer search results. Product matches are best-effort; check descriptions for item/pack match."
+    updated["status"] = "live" if successful_stores == 2 else "partial"
+    if successful_stores == 2:
+        updated["note"] = "Both Coles and Woolworths price batches refreshed. Product matches are best-effort; check descriptions for item/pack match."
+    else:
+        failed = "Woolworths" if "w" not in store_updates else "Coles"
+        updated["note"] = f"{', '.join('Coles' if k == 'c' else 'Woolworths' for k in store_updates)} refreshed successfully; {failed} could not be refreshed, so its previous prices were retained."
     updated["refresh_errors"] = errors[:30]
     PRICE_FILE.write_text(json.dumps(updated, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
     print(f"Updated prices.json at {updated['updated']}")

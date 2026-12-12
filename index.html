@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meal Prep">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f3d2b">
+<title>Bridget's Meal Prep</title>
+<meta name="claude:search" content="A weekly meal prep planner with a 6-day lunch and dinner menu, two prep-day schedules, recipes and a grocery list. You pick Woolworths or Coles for each item and see the basket total against a weekly budget. Mobile-friendly green layout, similar to a meal-kit menu app.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#1d2420,#e8ece9);--mute:light-dark(#6b736e,#9aa39d);--line:light-dark(#e4e0d6,#2c3430);}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root{--green:#1f3d2b;--accent:#d9622b;--w:#178841;--c:#e01a22}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:var(--green);color:#fff;padding:22px 18px 16px;padding-top:max(22px,env(safe-area-inset-top))}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.8;font-size:14px}
+nav{display:flex;gap:6px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{flex:1;border:0;background:var(--line);min-height:44px;padding:10px 12px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap}
+nav button.on{background:var(--green);color:#fff}
+main{max-width:760px;margin:0 auto;padding:14px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+h2{font-size:18px;margin:6px 0 10px}h3{margin:0 0 4px;font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef3ee;color:var(--green);margin-right:4px}
+.tag.o{background:#fbeee6;color:var(--accent)}
+.grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 10px;font-size:14px}
+.grid div{padding:6px 0;border-bottom:1px solid var(--line)}.grid .h{font-weight:700;color:var(--mute);font-size:12px;text-transform:uppercase}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.muted{color:var(--mute);font-size:13px}
+.banner{color:#3a2c10;background:#fff6e5;border:1px solid #f1d9a6;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.banner.live{color:#123;background:#eaf6ee;border-color:#b9dfc5}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute);text-transform:uppercase}
+.pick{display:flex;gap:4px}.pick button{border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;border-radius:8px;padding:5px 7px;font-size:13px;min-width:62px}
+.pick button.w.on{background:var(--w);color:#fff;border-color:var(--w)}.pick button.c.on{background:var(--c);color:#fff;border-color:var(--c)}
+.est{font-size:10px;color:var(--accent);font-weight:700;margin-left:2px}
+.total{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green)}
+.over .bar i{background:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row button{border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;border-radius:999px;padding:7px 12px;font-size:13px}
+details summary{cursor:pointer;font-weight:600}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bridget's Meal Prep</h1>
+  <p>6 days of lunch + dinner · 12 meals · 2 prep days · target $70</p>
+</header>
+<nav>
+  <button data-t="week" class="on">Week</button>
+  <button data-t="prep">Prep days</button>
+  <button data-t="recipes">Recipes</button>
+  <button data-t="shop">Shopping</button>
+</nav>
+<main>
+
+<section id="week">
+  <div class="card">
+    <h2>This week</h2>
+    <div class="grid">
+      <div class="h">Day</div><div class="h">Lunch</div><div class="h">Dinner</div>
+      <div><b>Mon</b></div><div>Kicap Chicken Rice Bowl</div><div>Tomato Chicken Penne</div>
+      <div><b>Tue</b></div><div>Kicap Chicken Rice Bowl</div><div>Tomato Chicken Penne</div>
+      <div><b>Wed</b></div><div>Kicap Chicken Rice Bowl</div><div>Tomato Chicken Penne</div>
+      <div><b>Thu</b></div><div>Garlic Thigh Noodles</div><div>Ginger Oyster Salmon</div>
+      <div><b>Fri</b></div><div>Garlic Thigh Noodles</div><div>Ginger Oyster Salmon</div>
+      <div><b>Sat</b></div><div>Garlic Thigh Noodles</div><div>Ginger Oyster Salmon</div>
+      <div><b>Sun</b></div><div class="muted" style="grid-column:span 2">Free day + Prep 1 for next week</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Breakfast rotation (yours)</h2>
+    <ul>
+      <li>Tortilla wrap, mixed leaves, egg</li>
+      <li>White bread, banana, peanut butter</li>
+      <li>Sourdough toast, egg, avocado</li>
+    </ul>
+    <p class="muted">Not counted in the $70.</p>
+  </div>
+  <div class="card">
+    <h3>How it's built</h3>
+    <p class="muted">Lean proteins (breast, trimmed thigh, salmon for omega-3), lots of veg, and very little saturated fat: no butter, cream or cheese, just a small amount of oil. Leans Asian and Italian, rotating chicken thigh, breast and salmon. Thigh is used twice this week because Coles' large thigh pack works out cheaper per kg; next week can lean on breast. No cinnamon, no haloumi.</p>
+  </div>
+</section>
+
+<section id="prep" class="hidden">
+  <div class="card">
+    <span class="tag">Sunday · ~75 min</span>
+    <h2>Prep 1: Mon to Wed</h2>
+    <ol>
+      <li>Start 1½ cups rice (≈300 g dry) in the rice cooker.</li>
+      <li>Marinate the thigh (trimmed, cut into strips) for the rice bowls while you chop.</li>
+      <li>Chop: 1 onion, 5 garlic cloves, 2 carrots, 1 broccoli head into florets.</li>
+      <li>Air fry the thigh (see recipe) while the pasta sauce simmers on the stove.</li>
+      <li>Cook the penne, stir it through the sauce with the spinach.</li>
+      <li>Steam the broccoli and carrot in the microwave for 3–4 min.</li>
+      <li>Portion into 6 containers: 3 rice bowls, 3 pasta. Cool, then refrigerate.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <span class="tag o">Wednesday night · ~60 min</span>
+    <h2>Prep 2: Thu to Sat</h2>
+    <ol>
+      <li>Rice cooker: 1 cup rice (≈200 g dry) for the salmon.</li>
+      <li>Thaw 3 salmon portions in the fridge from Tuesday night.</li>
+      <li>Bake the salmon (see recipe) while you make the noodle stir-fry.</li>
+      <li>Stir-fry the thigh with the veg, toss in the noodles and sauce.</li>
+      <li>Microwave the broccoli and carrot for the salmon.</li>
+      <li>Portion into 6 containers. Salmon keeps 3 days, so eat Thursday's first.</li>
+    </ol>
+    <p class="muted">Food safety: refrigerate within an hour of cooking. Reheat until steaming hot.</p>
+  </div>
+</section>
+
+<section id="recipes" class="hidden"></section>
+
+<section id="shop" class="hidden">
+  <div id="banner" class="banner"></div>
+  <div class="card" id="totalcard">
+    <div class="total"><span>Your basket</span><span id="tot">$0</span></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <p class="muted" id="totnote"></p>
+    <div class="row">
+      <button id="allw">All Woolworths</button>
+      <button id="allc">All Coles</button>
+      <button id="cheap">Cheapest each</button>
+    </div>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Item</th><th>Pick store</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+    <p class="muted">Already in your pantry, not counted: oil, ABC Kicap Manis, oyster sauce. To stay under $70 this week I dropped capsicum, bok choy, spring onion and dried herbs.</p>
+  </div>
+</section>
+
+</main>
+<script>
+const ITEMS=[
+ {id:"thigh",name:"Chicken thigh fillets",qty:"~1.2 kg large pack"},
+ {id:"breast",name:"Chicken breast fillets",qty:"~600 g small pack"},
+ {id:"salmon",name:"Frozen salmon portions",qty:"500 g pack (≈4), use 3"},
+ {id:"rice",name:"Jasmine rice",qty:"1 kg"},
+ {id:"penne",name:"Penne",qty:"500 g"},
+ {id:"passata",name:"Tomato passata",qty:"700 g"},
+ {id:"noodles",name:"Hokkien noodles",qty:"450 g"},
+ {id:"broccoli",name:"Broccoli",qty:"3 medium heads"},
+ {id:"carrots",name:"Carrots",qty:"1 kg bag"},
+ {id:"spinach",name:"Baby spinach",qty:"120 g"},
+ {id:"onions",name:"Brown onions",qty:"2 loose"},
+ {id:"garlic",name:"Garlic",qty:"1 bulb"},
+ {id:"ginger",name:"Ginger",qty:"~100 g knob"}
+];
+const FALLBACK={"updated": "2026-12-12", "status": "partial", "note": "Coles: live prices checked 12 Dec (Coles site showed Melbourne 3000 prices; Sydney is usually the same or very close). Items marked est. hit Coles' bot queue partway, so they're estimates for now. Woolworths: online shop is shut down after a cyber attack, so there are no Woolworths online prices yet (stores are still trading).", "items": {"thigh": {"c": 17.4, "w": null, "live": true, "desc": "Coles RSPCA Thigh Fillets Large Pack ~1.2kg ($14.50/kg)"}, "breast": {"c": 8.7, "w": null, "live": true, "desc": "Coles RSPCA Breast Fillets Small Pack ~600g ($14.50/kg)"}, "salmon": {"c": 16.0, "w": null, "live": true, "desc": "Tassal Frozen Salmon Portions 500g"}, "rice": {"c": 3.2, "w": null, "live": true, "desc": "Coles Jasmine Rice 1kg"}, "penne": {"c": 0.9, "w": null, "live": true, "desc": "Coles Penne 500g"}, "passata": {"c": 2.5, "w": null, "live": true, "desc": "Tomato Passata 700g"}, "noodles": {"c": 3.5, "w": null, "live": true, "desc": "Hokkien Noodles 450g"}, "broccoli": {"c": 8.67, "w": null, "live": true, "desc": "3 x Broccoli Medium ~340g @ $2.89"}, "carrots": {"c": 2.0, "w": null, "live": false}, "spinach": {"c": 3.0, "w": null, "live": false}, "onions": {"c": 1.0, "w": null, "live": false}, "garlic": {"c": 1.0, "w": null, "live": false}, "ginger": {"c": 1.6, "w": null, "live": false}}};
+const RECIPES=[
+ {t:"Kicap Chicken Rice Bowl",tag:"Lunch · Mon–Wed · 3 serves",ing:["600 g chicken thigh (half the pack), fat trimmed, in strips","2 tbsp ABC Kicap Manis + 1 tbsp oyster sauce","3 garlic cloves, grated + 1 tsp grated ginger","~300 g dry jasmine rice (½ of the rice for this bowl)","1 broccoli head, 2 carrots sliced","Optional: chilli or sesame seeds if you have them"],
+  m:["Mix the kicap manis, oyster sauce, garlic and ginger. Toss the thigh through it and rest 10 min.","Air fry at 200°C for 12–14 min, shaking halfway, until caramelised and cooked through (75°C inside).","Microwave the broccoli and carrot with a splash of water, covered, for 3–4 min.","Divide the rice, chicken and veg across 3 containers."],
+  n:"Kicap manis is sugary, so keep it to 2 tbsp. The oyster sauce adds savoury depth without more sugar."},
+ {t:"Tomato Chicken Penne",tag:"Dinner · Mon–Wed · 3 serves",ing:["600 g chicken breast, diced","250 g penne (half the pack)","700 g passata","1 onion + 2 garlic cloves, chopped","120 g baby spinach","Salt and pepper (add Italian herbs if you have some)","1 tsp oil"],
+  m:["Brown the chicken in 1 tsp oil for 5 min, then remove it from the pan.","Soften the onion for 4 min, add the garlic for 30 sec, then pour in the passata. Simmer 10 min.","Return the chicken and simmer 5 min more, until cooked through.","Meanwhile boil the penne 1 min short of the packet time. Drain and stir into the sauce with the spinach until wilted.","Portion into 3 containers."],
+  n:"Lean breast and a tomato base keep this low in saturated fat. Add chilli flakes if you have them."},
+ {t:"Garlic Thigh Noodles",tag:"Lunch · Thu–Sat · 3 serves",ing:["600 g chicken thigh, fat trimmed, thinly sliced","450 g hokkien noodles","2 carrots, 1 broccoli head","2 garlic cloves + 1 tsp ginger","2 tbsp oyster sauce + 1 tbsp kicap manis + 2 tbsp water","1 tsp oil"],
+  m:["Loosen the noodles in hot water for 1 min, then drain.","Stir-fry the chicken in 1 tsp oil on high heat for 4–5 min, then set aside.","Stir-fry the sliced veg for 3 min, adding the garlic and ginger in the last 30 sec.","Return the chicken, add the noodles and sauce, and toss for 2 min.","Portion into 3 containers."],
+  n:"Takes well to reheating in the microwave at uni or work. Add a splash of water first."},
+ {t:"Ginger Oyster Salmon",tag:"Dinner · Thu–Sat · 3 serves",ing:["3 salmon portions, thawed","1½ tbsp oyster sauce + 1 tsp kicap manis","2 tsp grated ginger + 1 garlic clove","~200 g dry jasmine rice","1 broccoli head","1 carrot, sliced"],
+  m:["Mix the oyster sauce, kicap manis, ginger and garlic, then brush it over the salmon.","Bake at 200°C for 12–14 min (or air fry at 180°C for 9–10 min) until it flakes.","Microwave the broccoli and carrot, covered, for 2–3 min.","Portion with the rice into 3 containers."],
+  n:"Salmon fat is mostly unsaturated (omega-3), so it still fits a low saturated fat plan. Reheat gently: 60–90 sec at medium power. The 4th fillet is spare for next week."}
+];
+let P=FALLBACK,picks={};
+try{picks=JSON.parse(localStorage.getItem("picks")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("picks",JSON.stringify(picks))}catch(e){}}
+const $=s=>document.querySelector(s);
+const f=n=>"$"+n.toFixed(2);
+function cheapest(id){const p=P.items[id];if(p.w==null)return "c";if(p.c==null)return "w";return p.c<p.w?"c":"w"}
+const fp=v=>v==null?"n/a":f(v);
+function render(){
+ const b=$("#banner");
+ b.className="banner"+(P.status==="live"?" live":"");
+ b.innerHTML=(P.status==="live"?"<b>Live prices</b> checked ":P.status==="partial"?"<b>Mostly live prices</b>, updated ":"<b>Estimated prices</b>, last updated ")+P.updated+". "+(P.note||"");
+ let tot=0;
+ $("#list").innerHTML=ITEMS.map(it=>{
+  const p=P.items[it.id];let s=picks[it.id]||cheapest(it.id);if(p[s]==null)s=s==="w"?"c":"w";tot+=p[s]||0;
+  const e=p.live?"":'<span class="est">est.</span>';
+  return `<tr><td><b>${it.name}</b><div class="muted">${it.qty}</div>${p.desc?`<div class="muted">${p.desc}</div>`:""}</td><td><div class="pick">
+   <button class="w ${s==="w"?"on":""}" data-id="${it.id}" data-s="w">W ${fp(p.w)}${p.w==null?"":e}</button>
+   <button class="c ${s==="c"?"on":""}" data-id="${it.id}" data-s="c">C ${fp(p.c)}${e}</button></div></td></tr>`}).join("");
+ $("#tot").textContent=f(tot);
+ $("#barfill").style.width=Math.min(100,tot/70*100)+"%";
+ $("#totalcard").classList.toggle("over",tot>70);
+ $("#totnote").textContent=tot>70?`${f(tot-70)} over the $70 budget`:`${f(70-tot)} under the $70 budget`;
+}
+$("#list").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;picks[x.dataset.id]=x.dataset.s;save();render()});
+$("#allw").onclick=()=>{ITEMS.forEach(i=>picks[i.id]="w");save();render()};
+$("#allc").onclick=()=>{ITEMS.forEach(i=>picks[i.id]="c");save();render()};
+$("#cheap").onclick=()=>{picks={};save();render()};
+$("#recipes").innerHTML=RECIPES.map(r=>`<div class="card"><span class="tag">${r.tag}</span><h2>${r.t}</h2>
+ <details open><summary>Ingredients</summary><ul>${r.ing.map(i=>`<li>${i}</li>`).join("")}</ul></details>
+ <details open><summary>Method</summary><ol>${r.m.map(i=>`<li>${i}</li>`).join("")}</ol></details>
+ <p class="muted">${r.n}</p></div>`).join("");
+document.querySelectorAll("nav button").forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===btn));
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("hidden",s.id!==btn.dataset.t));
+ window.scrollTo(0,0)});
+render();
+fetch("prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){P=j;render()}}).catch(()=>{});
+</script>
+<script>try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}</script>
+</body>
+</html>

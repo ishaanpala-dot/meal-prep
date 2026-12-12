@@ -1,0 +1,80 @@
+{
+ "updated": "2026-12-12",
+ "status": "partial",
+ "note": "Coles: live prices checked 12 Dec (Coles site showed Melbourne 3000 prices; Sydney is usually the same or very close). Items marked est. hit Coles' bot queue partway, so they're estimates for now. Woolworths: online shop is shut down after a cyber attack, so there are no Woolworths online prices yet (stores are still trading).",
+ "items": {
+  "thigh": {
+   "c": 17.4,
+   "w": null,
+   "live": true,
+   "desc": "Coles RSPCA Thigh Fillets Large Pack ~1.2kg ($14.50/kg)"
+  },
+  "breast": {
+   "c": 8.7,
+   "w": null,
+   "live": true,
+   "desc": "Coles RSPCA Breast Fillets Small Pack ~600g ($14.50/kg)"
+  },
+  "salmon": {
+   "c": 16.0,
+   "w": null,
+   "live": true,
+   "desc": "Tassal Frozen Salmon Portions 500g"
+  },
+  "rice": {
+   "c": 3.2,
+   "w": null,
+   "live": true,
+   "desc": "Coles Jasmine Rice 1kg"
+  },
+  "penne": {
+   "c": 0.9,
+   "w": null,
+   "live": true,
+   "desc": "Coles Penne 500g"
+  },
+  "passata": {
+   "c": 2.5,
+   "w": null,
+   "live": true,
+   "desc": "Tomato Passata 700g"
+  },
+  "noodles": {
+   "c": 3.5,
+   "w": null,
+   "live": true,
+   "desc": "Hokkien Noodles 450g"
+  },
+  "broccoli": {
+   "c": 8.67,
+   "w": null,
+   "live": true,
+   "desc": "3 x Broccoli Medium ~340g @ $2.89"
+  },
+  "carrots": {
+   "c": 2.0,
+   "w": null,
+   "live": false
+  },
+  "spinach": {
+   "c": 3.0,
+   "w": null,
+   "live": false
+  },
+  "onions": {
+   "c": 1.0,
+   "w": null,
+   "live": false
+  },
+  "garlic": {
+   "c": 1.0,
+   "w": null,
+   "live": false
+  },
+  "ginger": {
+   "c": 1.6,
+   "w": null,
+   "live": false
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-12",
  "status": "partial",
- "note": "Coles: live prices checked 12 Dec (Coles site showed Melbourne 3000 prices; Sydney is usually the same or very close). Items marked est. hit Coles' bot queue partway, so they're estimates for now. Woolworths: online shop is shut down after a cyber attack, so there are no Woolworths online prices yet (stores are still trading).",
+ "note": "Coles: all prices checked live on 12 Dec (site showed Melbourne 3000 prices, usually the same as Sydney). Woolworths: online shop still shut down after a cyber attack, so no Woolworths prices yet.",
  "items": {
   "thigh": {
    "c": 17.4,
@@ -52,29 +52,34 @@
    "desc": "3 x Broccoli Medium ~340g @ $2.89"
   },
   "carrots": {
-   "c": 2.0,
+   "c": 2.5,
    "w": null,
-   "live": false
+   "live": true,
+   "desc": "Coles Carrots 1kg"
   },
   "spinach": {
-   "c": 3.0,
+   "c": 3.3,
    "w": null,
-   "live": false
+   "live": true,
+   "desc": "Coles Baby Spinach 120g"
   },
   "onions": {
-   "c": 1.0,
+   "c": 1.68,
    "w": null,
-   "live": false
+   "live": true,
+   "desc": "2 x Coles Loose Brown Onions ~200g @ $0.84"
   },
   "garlic": {
-   "c": 1.0,
+   "c": 1.98,
    "w": null,
-   "live": false
+   "live": true,
+   "desc": "Coles Australian Garlic Loose ~60g bulb"
   },
   "ginger": {
-   "c": 1.6,
+   "c": 1.3,
    "w": null,
-   "live": false
+   "live": true,
+   "desc": "Coles Australian Ginger Loose, ~40g piece ($33/kg)"
   }
  }
 }

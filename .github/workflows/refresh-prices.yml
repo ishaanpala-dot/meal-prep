@@ -2,7 +2,7 @@ name: Refresh grocery prices
 
 on:
   schedule:
-    # Daily at 7:15am Sydney time in standard time (08:15 during daylight saving).
+    # Every 15 minutes. GitHub may delay scheduled runs during busy periods.
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
@@ -31,7 +31,6 @@ jobs:
 
       - name: Refresh prices
         id: scrape
-        continue-on-error: true
         run: python scripts/refresh_prices.py
 
       - name: Record run status (failure keeps last successful prices)

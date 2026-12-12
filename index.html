@@ -41,6 +41,7 @@ th{font-size:12px;color:var(--mute);text-transform:uppercase}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row button{border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;border-radius:999px;padding:7px 12px;font-size:13px}
 details summary{cursor:pointer;font-weight:600}
 .hidden{display:none}
+.price-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.price-tools button,.price-tools a{border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:42px;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.price-tools button.primary{background:var(--green);color:#fff;border-color:var(--green)}.price-meta{font-size:12px;color:var(--mute);margin:0 0 8px}.price-warning{display:none;color:#6b3d00;background:#fff2d8;border:1px solid #e8ca8c;border-radius:10px;padding:9px 11px;font-size:13px;margin:8px 0 0}.price-warning.show{display:block}.price-tools button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -118,6 +119,15 @@ details summary{cursor:pointer;font-weight:600}
 <section id="recipes" class="hidden"></section>
 
 <section id="shop" class="hidden">
+  <div class="card" id="price-control-card">
+    <div class="price-meta" id="price-last-success">Last successful price update: checking…</div>
+    <div class="price-tools">
+      <button class="primary" id="refreshPricesBtn" type="button">↻ Refresh saved prices</button>
+      <a href="https://github.com/ishaanpala-dot/meal-prep/actions/workflows/refresh-prices.yml" target="_blank" rel="noopener">Run live scrape ↗</a>
+    </div>
+    <div class="price-meta" id="price-last-check">Latest scrape attempt: checking…</div>
+    <div class="price-warning" id="price-warning" role="status"></div>
+  </div>
   <div id="banner" class="banner"></div>
   <div class="card" id="totalcard">
     <div class="total"><span>Your basket</span><span id="tot">$0</span></div>
@@ -162,12 +172,61 @@ try{picks=JSON.parse(localStorage.getItem("picks")||"{}")}catch(e){}
 function save(){try{localStorage.setItem("picks",JSON.stringify(picks))}catch(e){}}
 const $=s=>document.querySelector(s);
 const f=n=>"$"+n.toFixed(2);
+const ACTIONS_URL="https://github.com/ishaanpala-dot/meal-prep/actions/workflows/refresh-prices.yml";
+function fmtSydney(value){
+ if(!value)return "Not recorded yet";
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime()))return String(value);
+ return new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).format(d)+" Sydney time";
+}
+async function loadPriceData(){
+ const stamp=Date.now();
+ const [pricesRes,statusRes]=await Promise.all([
+  fetch("prices.json?refresh="+stamp,{cache:"no-store"}),
+  fetch("refresh-status.json?refresh="+stamp,{cache:"no-store"}).catch(()=>null)
+ ]);
+ if(!pricesRes.ok)throw new Error("Could not load prices.json ("+pricesRes.status+").");
+ const prices=await pricesRes.json();
+ if(!prices||!prices.items)throw new Error("The saved price file is not valid.");
+ let status=null;
+ if(statusRes&&statusRes.ok){try{status=await statusRes.json()}catch(e){}}
+ return {prices,status};
+}
+function showRefreshStatus(status){
+ const success=$("#price-last-success"),attempt=$("#price-last-check"),warning=$("#price-warning");
+ const last=status&&status.last_successful_refresh;
+ success.textContent="Last successful price update: "+(last?fmtSydney(last):"No successful refresh recorded yet");
+ attempt.textContent="Latest scrape attempt: "+(status&&status.checked_at?fmtSydney(status.checked_at):"Not recorded yet");
+ if(status&&!status.last_run_success&&status.warning){
+  warning.textContent=status.warning;
+  warning.classList.add("show");
+ }else{
+  warning.textContent="";
+  warning.classList.remove("show");
+ }
+}
+async function refreshSavedPrices(){
+ const button=$("#refreshPricesBtn");
+ button.disabled=true;button.textContent="Checking latest saved prices…";
+ try{
+  const data=await loadPriceData();
+  P=data.prices;showRefreshStatus(data.status);render();
+  button.textContent="✓ Prices checked";
+ }catch(err){
+  const warning=$("#price-warning");warning.textContent="Couldn't refresh the saved prices: "+err.message+" Your currently displayed prices have been kept.";
+  warning.classList.add("show");button.textContent="↻ Retry refresh";
+ }finally{
+  button.disabled=false;
+  setTimeout(()=>{if(button.textContent==="✓ Prices checked")button.textContent="↻ Refresh saved prices"},2200);
+ }
+}
+
 function cheapest(id){const p=P.items[id];if(p.w==null)return "c";if(p.c==null)return "w";return p.c<p.w?"c":"w"}
 const fp=v=>v==null?"n/a":f(v);
 function render(){
  const b=$("#banner");
  b.className="banner"+(P.status==="live"?" live":"");
- b.innerHTML=(P.status==="live"?"<b>Live prices</b> checked ":P.status==="partial"?"<b>Mostly live prices</b>, updated ":"<b>Estimated prices</b>, last updated ")+P.updated+". "+(P.note||"");
+ b.innerHTML=(P.status==="live"?"<b>Live prices</b>":P.status==="partial"?"<b>Partially refreshed prices</b>":"<b>Saved prices</b>")+" · "+(P.note||"");
  let tot=0;
  $("#list").innerHTML=ITEMS.map(it=>{
   const p=P.items[it.id];let s=picks[it.id]||cheapest(it.id);if(p[s]==null)s=s==="w"?"c":"w";tot+=p[s]||0;
@@ -193,7 +252,8 @@ document.querySelectorAll("nav button").forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("hidden",s.id!==btn.dataset.t));
  window.scrollTo(0,0)});
 render();
-fetch("prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){P=j;render()}}).catch(()=>{});
+$("#refreshPricesBtn").addEventListener("click",refreshSavedPrices);
+refreshSavedPrices();
 </script>
 <script>try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}</script>
 </body>

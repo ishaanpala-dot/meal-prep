@@ -1,0 +1,104 @@
+{
+  "items": {
+    "thigh": {
+      "query": "RSPCA chicken thigh fillets large pack 1.2kg",
+      "terms": [
+        "chicken",
+        "thigh"
+      ],
+      "size_hint": "1.2kg"
+    },
+    "breast": {
+      "query": "RSPCA chicken breast fillets 600g",
+      "terms": [
+        "chicken",
+        "breast"
+      ],
+      "size_hint": "600g"
+    },
+    "salmon": {
+      "query": "frozen salmon portions 500g",
+      "terms": [
+        "salmon",
+        "500g"
+      ],
+      "size_hint": "500g"
+    },
+    "rice": {
+      "query": "jasmine rice 1kg",
+      "terms": [
+        "jasmine",
+        "rice"
+      ],
+      "size_hint": "1kg"
+    },
+    "penne": {
+      "query": "penne pasta 500g",
+      "terms": [
+        "penne",
+        "500g"
+      ],
+      "size_hint": "500g"
+    },
+    "passata": {
+      "query": "tomato passata 700g",
+      "terms": [
+        "passata"
+      ],
+      "size_hint": "700g"
+    },
+    "noodles": {
+      "query": "hokkien noodles 450g",
+      "terms": [
+        "hokkien",
+        "noodles"
+      ],
+      "size_hint": "450g"
+    },
+    "broccoli": {
+      "query": "broccoli medium each",
+      "terms": [
+        "broccoli"
+      ],
+      "size_hint": ""
+    },
+    "carrots": {
+      "query": "carrots 1kg bag",
+      "terms": [
+        "carrots",
+        "1kg"
+      ],
+      "size_hint": "1kg"
+    },
+    "spinach": {
+      "query": "baby spinach 120g",
+      "terms": [
+        "spinach",
+        "120g"
+      ],
+      "size_hint": "120g"
+    },
+    "onions": {
+      "query": "brown onion loose",
+      "terms": [
+        "brown",
+        "onion"
+      ],
+      "size_hint": ""
+    },
+    "garlic": {
+      "query": "Australian garlic bulb",
+      "terms": [
+        "garlic"
+      ],
+      "size_hint": ""
+    },
+    "ginger": {
+      "query": "Australian ginger loose",
+      "terms": [
+        "ginger"
+      ],
+      "size_hint": ""
+    }
+  }
+}

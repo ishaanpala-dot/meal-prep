@@ -3,7 +3,7 @@ name: Refresh grocery prices
 on:
   schedule:
     # Daily at 7:15am Sydney time in standard time (08:15 during daylight saving).
-    - cron: "0 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:

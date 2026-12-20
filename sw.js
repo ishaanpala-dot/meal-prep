@@ -1,4 +1,4 @@
-const CACHE_NAME = "mealprep-v6";
+const CACHE_NAME = "mealprep-v7";
 const ASSETS = ["./", "index.html", "prices.json", "refresh-status.json", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", event => {

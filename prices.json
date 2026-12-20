@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-20",
  "status": "partial",
- "note": "Coles prices checked live on 20 Dec, built around this week's specials (Coles showed Melbourne 3000 prices). Diced tomatoes and capsicum are close estimates. Woolworths online is still down, so no Woolworths prices.",
+ "note": "Coles prices checked 20 Dec around this week's specials (Melbourne 3000 prices). Chicken thigh is last checked 12 Dec; diced tomatoes and capsicum are estimates. Woolworths online is still down.",
  "items": {
   "mince": {
    "c": 6.5,
@@ -9,11 +9,11 @@
    "live": true,
    "desc": "Coles RSPCA Chicken Mince 500g \u00b7 SPECIAL (2 for $11)"
   },
-  "breast": {
-   "c": 15.63,
+  "thigh": {
+   "c": 17.4,
    "w": null,
-   "live": true,
-   "desc": "Coles RSPCA Free Range Chicken Breast Large Pack ~1.25kg \u00b7 SPECIAL was $17.13"
+   "live": false,
+   "desc": "Coles RSPCA Chicken Thigh Fillets Large Pack ~1.2kg ($14.50/kg, price from 12 Dec)"
   },
   "salmon": {
    "c": 15.0,

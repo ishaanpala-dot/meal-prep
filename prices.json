@@ -1,25 +1,31 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-20",
  "status": "partial",
- "note": "Coles: all prices checked live on 12 Dec (site showed Melbourne 3000 prices, usually the same as Sydney). Woolworths: online shop still shut down after a cyber attack, so no Woolworths prices yet.",
+ "note": "Coles prices checked live on 20 Dec, built around this week's specials (Coles showed Melbourne 3000 prices). Diced tomatoes and capsicum are close estimates. Woolworths online is still down, so no Woolworths prices.",
  "items": {
-  "thigh": {
-   "c": 17.4,
+  "mince": {
+   "c": 6.5,
    "w": null,
    "live": true,
-   "desc": "Coles RSPCA Thigh Fillets Large Pack ~1.2kg ($14.50/kg)"
+   "desc": "Coles RSPCA Chicken Mince 500g \u00b7 SPECIAL (2 for $11)"
   },
   "breast": {
-   "c": 8.7,
+   "c": 15.63,
    "w": null,
    "live": true,
-   "desc": "Coles RSPCA Breast Fillets Small Pack ~600g ($14.50/kg)"
+   "desc": "Coles RSPCA Free Range Chicken Breast Large Pack ~1.25kg \u00b7 SPECIAL was $17.13"
+  },
+  "pork": {
+   "c": 8.0,
+   "w": null,
+   "live": true,
+   "desc": "Coles Pork Sirloin Steak 500g \u00b7 SPECIAL was $10"
   },
   "salmon": {
-   "c": 16.0,
+   "c": 15.0,
    "w": null,
    "live": true,
-   "desc": "Tassal Frozen Salmon Portions 500g"
+   "desc": "2 x Coles Tasmanian Salmon Portion Skin On 200g \u00b7 SPECIAL 2 for $15 (was $10 each)"
   },
   "rice": {
    "c": 3.2,
@@ -27,29 +33,23 @@
    "live": true,
    "desc": "Coles Jasmine Rice 1kg"
   },
-  "penne": {
-   "c": 0.9,
-   "w": null,
-   "live": true,
-   "desc": "Coles Penne 500g"
-  },
-  "passata": {
-   "c": 2.5,
-   "w": null,
-   "live": true,
-   "desc": "Tomato Passata 700g"
-  },
   "noodles": {
    "c": 3.5,
    "w": null,
    "live": true,
    "desc": "Hokkien Noodles 450g"
   },
+  "tomatoes": {
+   "c": 0.95,
+   "w": null,
+   "live": false,
+   "desc": "Coles Diced Tomatoes 400g (est.)"
+  },
   "broccoli": {
-   "c": 8.67,
+   "c": 5.78,
    "w": null,
    "live": true,
-   "desc": "3 x Broccoli Medium ~340g @ $2.89"
+   "desc": "2 x Broccoli Medium @ $2.89"
   },
   "carrots": {
    "c": 2.5,
@@ -57,29 +57,29 @@
    "live": true,
    "desc": "Coles Carrots 1kg"
   },
-  "spinach": {
-   "c": 3.3,
+  "capsicum": {
+   "c": 2.18,
    "w": null,
-   "live": true,
-   "desc": "Coles Baby Spinach 120g"
+   "live": false,
+   "desc": "Red capsicum, loose (est.)"
   },
   "onions": {
    "c": 1.68,
    "w": null,
    "live": true,
-   "desc": "2 x Coles Loose Brown Onions ~200g @ $0.84"
+   "desc": "2 x Coles Loose Brown Onions @ $0.84"
   },
   "garlic": {
    "c": 1.98,
    "w": null,
    "live": true,
-   "desc": "Coles Australian Garlic Loose ~60g bulb"
+   "desc": "Coles Australian Garlic Loose bulb"
   },
   "ginger": {
    "c": 1.3,
    "w": null,
    "live": true,
-   "desc": "Coles Australian Ginger Loose, ~40g piece ($33/kg)"
+   "desc": "Coles Australian Ginger Loose ~40g ($33/kg)"
   }
  }
 }

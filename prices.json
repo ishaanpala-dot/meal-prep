@@ -27,12 +27,6 @@
    "live": true,
    "desc": "Coles Jasmine Rice 1kg"
   },
-  "noodles": {
-   "c": 3.5,
-   "w": null,
-   "live": true,
-   "desc": "Hokkien Noodles 450g"
-  },
   "tomatoes": {
    "c": 0.95,
    "w": null,
@@ -58,10 +52,10 @@
    "desc": "Red capsicum, loose (est.)"
   },
   "onions": {
-   "c": 1.68,
+   "c": 2.52,
    "w": null,
    "live": true,
-   "desc": "2 x Coles Loose Brown Onions @ $0.84"
+   "desc": "3 x Coles Loose Brown Onions @ $0.84"
   },
   "garlic": {
    "c": 1.98,

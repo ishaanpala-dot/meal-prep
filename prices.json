@@ -1,13 +1,13 @@
 {
  "updated": "2026-12-28",
- "status": "estimate",
- "note": "Specials couldn't be checked this week (laptop offline, and Coles blocks server-side browsers). Prices are from 12\u201320 Dec checks or estimates. They'll update once the daily check can run. Woolworths online was last seen down.",
+ "status": "partial",
+ "note": "Chicken thigh, rice, broccoli, carrots, capsicum and onions are live Coles prices from 27 Dec. The rest are estimates, because this week's specials couldn't be checked with your laptop offline. Woolworths online was still down on 27 Dec.",
  "items": {
   "thigh": {
    "c": 17.4,
    "w": null,
-   "live": false,
-   "desc": "Coles RSPCA Chicken Thigh Fillets Large Pack ~1.2kg (price from 12 Dec)"
+   "live": true,
+   "desc": "Coles RSPCA Chicken Thigh Fillets Large Pack ~1.2kg ($14.50/kg), checked 27 Dec"
   },
   "eggs": {
    "c": 6.5,
@@ -30,8 +30,8 @@
   "rice": {
    "c": 3.2,
    "w": null,
-   "live": false,
-   "desc": "Coles Jasmine Rice 1kg (price from 20 Dec)"
+   "live": true,
+   "desc": "Coles Jasmine Rice 1kg, checked 27 Dec"
   },
   "potatoes": {
    "c": 3.5,
@@ -52,10 +52,10 @@
    "desc": "Lemon each (est.)"
   },
   "broccoli": {
-   "c": 5.78,
+   "c": 6.46,
    "w": null,
-   "live": false,
-   "desc": "2 x Broccoli Medium @ $2.89 (from 20 Dec)"
+   "live": true,
+   "desc": "2 x Coles Broccoli Medium ~340g @ $3.23, checked 27 Dec"
   },
   "zucchini": {
    "c": 2.5,
@@ -64,22 +64,22 @@
    "desc": "2 zucchini loose (est.)"
   },
   "capsicum": {
-   "c": 2.18,
+   "c": 2.84,
    "w": null,
-   "live": false,
-   "desc": "Red capsicum loose (est.)"
+   "live": true,
+   "desc": "Coles Red Capsicum Loose ~220g ($12.90/kg), checked 27 Dec"
   },
   "onions": {
    "c": 2.52,
    "w": null,
-   "live": false,
-   "desc": "3 x Coles Loose Brown Onions @ $0.84 (from 20 Dec)"
+   "live": true,
+   "desc": "3 x Coles Loose Brown Onions @ $0.84, checked 27 Dec"
   },
   "carrots": {
    "c": 2.5,
    "w": null,
-   "live": false,
-   "desc": "Coles Carrots 1kg (from 20 Dec)"
+   "live": true,
+   "desc": "Coles Carrots 1kg, checked 27 Dec"
   },
   "garlic": {
    "c": 3.0,

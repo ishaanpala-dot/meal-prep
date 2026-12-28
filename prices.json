@@ -1,73 +1,97 @@
 {
- "updated": "2026-12-20",
- "status": "partial",
- "note": "Coles prices checked 20 Dec around this week's specials (Melbourne 3000 prices). Chicken thigh price is from 12 Dec; diced tomatoes and capsicum are estimates. Woolworths online is still down.",
+ "updated": "2026-12-28",
+ "status": "estimate",
+ "note": "Specials couldn't be checked this week (laptop offline, and Coles blocks server-side browsers). Prices are from 12\u201320 Dec checks or estimates. They'll update once the daily check can run. Woolworths online was last seen down.",
  "items": {
-  "mince": {
-   "c": 6.5,
-   "w": null,
-   "live": true,
-   "desc": "Coles RSPCA Chicken Mince 500g \u00b7 SPECIAL (2 for $11)"
-  },
   "thigh": {
    "c": 17.4,
    "w": null,
    "live": false,
-   "desc": "Coles RSPCA Chicken Thigh Fillets Large Pack ~1.2kg ($14.50/kg, price from 12 Dec)"
+   "desc": "Coles RSPCA Chicken Thigh Fillets Large Pack ~1.2kg (price from 12 Dec)"
   },
-  "salmon": {
-   "c": 15.0,
+  "eggs": {
+   "c": 6.5,
    "w": null,
-   "live": true,
-   "desc": "2 x Coles Tasmanian Salmon Portion Skin On 200g \u00b7 SPECIAL 2 for $15 (was $10 each)"
+   "live": false,
+   "desc": "Free-range eggs 12 pack (est.)"
+  },
+  "tofu": {
+   "c": 3.5,
+   "w": null,
+   "live": false,
+   "desc": "Firm tofu ~450g (est.)"
+  },
+  "chickpeas": {
+   "c": 2.0,
+   "w": null,
+   "live": false,
+   "desc": "2 x Coles chickpeas 400g (est.)"
   },
   "rice": {
    "c": 3.2,
    "w": null,
-   "live": true,
-   "desc": "Coles Jasmine Rice 1kg"
+   "live": false,
+   "desc": "Coles Jasmine Rice 1kg (price from 20 Dec)"
   },
-  "tomatoes": {
-   "c": 0.95,
+  "potatoes": {
+   "c": 3.5,
    "w": null,
    "live": false,
-   "desc": "Coles Diced Tomatoes 400g (est.)"
+   "desc": "Coles washed potatoes 1kg (est.)"
+  },
+  "beans": {
+   "c": 3.0,
+   "w": null,
+   "live": false,
+   "desc": "Green beans ~250g loose (est.)"
+  },
+  "lemon": {
+   "c": 1.0,
+   "w": null,
+   "live": false,
+   "desc": "Lemon each (est.)"
   },
   "broccoli": {
    "c": 5.78,
    "w": null,
-   "live": true,
-   "desc": "2 x Broccoli Medium @ $2.89"
+   "live": false,
+   "desc": "2 x Broccoli Medium @ $2.89 (from 20 Dec)"
   },
-  "carrots": {
+  "zucchini": {
    "c": 2.5,
    "w": null,
-   "live": true,
-   "desc": "Coles Carrots 1kg"
+   "live": false,
+   "desc": "2 zucchini loose (est.)"
   },
   "capsicum": {
    "c": 2.18,
    "w": null,
    "live": false,
-   "desc": "Red capsicum, loose (est.)"
+   "desc": "Red capsicum loose (est.)"
   },
   "onions": {
    "c": 2.52,
    "w": null,
-   "live": true,
-   "desc": "3 x Coles Loose Brown Onions @ $0.84"
+   "live": false,
+   "desc": "3 x Coles Loose Brown Onions @ $0.84 (from 20 Dec)"
+  },
+  "carrots": {
+   "c": 2.5,
+   "w": null,
+   "live": false,
+   "desc": "Coles Carrots 1kg (from 20 Dec)"
   },
   "garlic": {
-   "c": 1.98,
+   "c": 3.0,
    "w": null,
-   "live": true,
-   "desc": "Coles Australian Garlic Loose bulb"
+   "live": false,
+   "desc": "Minced garlic jar ~200g (est.)"
   },
-  "ginger": {
-   "c": 1.3,
+  "herbs": {
+   "c": 2.0,
    "w": null,
-   "live": true,
-   "desc": "Coles Australian Ginger Loose ~40g ($33/kg)"
+   "live": false,
+   "desc": "Dried Italian herbs jar (est.)"
   }
  }
 }
